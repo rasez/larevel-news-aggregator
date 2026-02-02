@@ -131,13 +131,26 @@ php artisan test
 
 ## Architecture
 
-The application follows SOLID principles and uses the Repository pattern:
+The application follows SOLID principles and uses several design patterns:
+
+- **Repository Pattern**: Located in `app/Http/Repositories/` - Abstracts data access logic
+- **Strategy Pattern**: Located in `app/Http/DataSources/` - Different implementations for various news APIs
+- **Service Layer Pattern**: Located in `app/Http/Services/` - Encapsulates business logic
+- **Job/Queue Pattern**: Located in `app/Jobs/` - Handles asynchronous processing of article fetching
+- **Dependency Injection**: Used throughout the application for better testability and decoupling
+- **Factory Pattern**: Used for creating model instances in tests (`database/factories/`)
+
+### Component Locations:
 
 - **Data Sources**: Located in `app/Http/DataSources/` - Handle fetching from external APIs
 - **Repositories**: Located in `app/Http/Repositories/` - Handle database operations
 - **Services**: Located in `app/Http/Services/` - Business logic layer
 - **Jobs**: Located in `app/Jobs/` - Handle asynchronous processing of article fetching
 - **Controllers**: Located in `app/Http/Controllers/` - Handle HTTP requests
+- **Models**: Located in `app/Models/` - Represent database entities
+- **Migrations**: Located in `database/migrations/` - Manage database schema changes
+- **Factories**: Located in `database/factories/` - Create model instances for testing
+- **Tests**: Located in `tests/` - Unit and feature tests
 
 ## Configuration
 
