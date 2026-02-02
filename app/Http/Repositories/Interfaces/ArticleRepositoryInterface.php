@@ -7,7 +7,7 @@ interface ArticleRepositoryInterface{
 
     public function storeArticle(array $articleData);
 
-    public function getArticle(int $id): Article;
+    public function getArticle(int $id): ?Article;
 
     public function getArticles($searchQuery, $dateFilter, $categoryFilter, $sourceFilter,$selectedSources, $selectedCategories, $selectedAuthors);
 
