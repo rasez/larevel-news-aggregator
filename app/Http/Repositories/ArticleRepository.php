@@ -38,7 +38,7 @@ class ArticleRepository implements ArticleRepositoryInterface {
         }
     }
 
-    public function getArticle(int $id): Article {
+    public function getArticle(int $id): ?Article {
         return Article::find($id);
     }
 
